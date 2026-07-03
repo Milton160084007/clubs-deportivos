@@ -1,0 +1,296 @@
+/* Importación de fuentes y Material Icons */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+/* Variables CSS del tema limpio y simple (Estilo Universitario / Moderno) */
+:root {
+  --bg-primary: #f4f6f9;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --accent-start: #0d6efd;
+  --accent-end: #0b5ed7;
+  --text-primary: #212529;
+  --text-secondary: #6c757d;
+  --border-color: #dee2e6;
+  --success: #198754;
+  --danger: #dc3545;
+  --warning: #ffc107;
+}
+
+/* Reset y estilos base */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Estilos de scrollbar personalizados */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #ced4da;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #adb5bd;
+}
+
+/* Utilidad de tarjetas limpias (simplificando el glassmorphism) */
+.glass {
+  background: var(--bg-card) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Sidebar limpio y ordenado */
+.sidebar {
+  background: #2c3e50 !important;
+  border-right: none !important;
+}
+.sidebar .logo-text, .sidebar .logo-icon {
+  background: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+.nav-item {
+  color: #adb5bd !important;
+}
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+.nav-item.active {
+  background: #0d6efd !important;
+  color: #ffffff !important;
+}
+.nav-item.active .material-icons {
+  color: #ffffff !important;
+}
+.sidebar-footer p {
+  color: #adb5bd !important;
+}
+
+/* Botones simples */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  color: #fff;
+}
+.btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: #0d6efd !important;
+  color: #ffffff !important;
+}
+.btn-success {
+  background: var(--success) !important;
+  color: #ffffff !important;
+}
+.btn-danger {
+  background: var(--danger) !important;
+  color: #ffffff !important;
+}
+.btn-warning {
+  background: var(--warning) !important;
+  color: #212529 !important;
+}
+.btn-sm {
+  padding: 5px 12px;
+  font-size: 13px;
+}
+.btn-icon {
+  padding: 6px;
+  border-radius: 6px;
+  background: #f8f9fa !important;
+  border: 1px solid #dee2e6 !important;
+  color: #495057 !important;
+}
+.btn-icon:hover {
+  background: #e9ecef !important;
+  color: #212529 !important;
+}
+
+/* Estilos de inputs para formularios */
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+}
+.form-control {
+  width: 100%;
+  padding: 10px 14px;
+  background: #ffffff !important;
+  border: 1px solid #ced4da !important;
+  border-radius: 6px;
+  color: #212529 !important;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+.form-control:focus {
+  border-color: #86b7fe !important;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25) !important;
+}
+.form-control.invalid {
+  border-color: var(--danger) !important;
+}
+.error-msg {
+  color: var(--danger);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+select.form-control option {
+  background: #ffffff;
+  color: #212529;
+}
+
+/* Estilos de tabla limpios */
+.table-container {
+  overflow-x: auto;
+  background: #ffffff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table th, table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+  background-color: #f8f9fa;
+  text-transform: none;
+}
+table td {
+  font-size: 14px;
+  color: #212529;
+}
+table tbody tr:hover {
+  background: #f8f9fa !important;
+}
+
+/* Textos, subtítulos e inputs de búsqueda */
+.page-subtitle {
+  color: #6c757d !important;
+}
+.stat-label, .item-detail, .results-count {
+  color: #6c757d !important;
+}
+.stat-number, .page-title, h2, h3, .item-name, .cell-name {
+  color: #212529 !important;
+}
+.search-input {
+  color: #212529 !important;
+}
+.search-icon {
+  color: #6c757d !important;
+}
+
+/* Íconos y avatares en tablas/listados */
+.cell-icon {
+  background: #e7f1ff !important;
+}
+.cell-icon .material-icons {
+  color: #0d6efd !important;
+}
+.stat-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  transform: translateY(-2px) !important;
+}
+.recent-item:hover {
+  background: #f8f9fa !important;
+}
+
+/* Badge / chip simple */
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #e7f1ff !important;
+  color: #0d6efd !important;
+}
+
+/* Modal simple */
+.modal {
+  background: #ffffff !important;
+  border: 1px solid #dee2e6 !important;
+  color: #212529 !important;
+}
+.modal p {
+  color: #6c757d !important;
+}
+
+/* Indicador de carga */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+.loading-spinner::after {
+  content: '';
+  width: 32px;
+  height: 32px;
+  border: 3px solid #dee2e6;
+  border-top-color: #0d6efd;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Estado vacío */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6c757d !important;
+}
+.empty-state .material-icons {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
